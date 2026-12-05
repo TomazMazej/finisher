@@ -99,7 +99,7 @@ export const POST: APIRoute = async ({ request, url }) => {
       promotionCodeId,
     });
     if (!session.url) throw new Error("Stripe brez URL");
-    await logEvent(env.DB, "checkout", req.lang, String(req.distanceKm));
+    await logEvent(env.DB, "checkout_start", req.lang, String(req.distanceKm));
     return json({ ok: true, url: session.url });
   } catch (e) {
     console.error("checkout", e);

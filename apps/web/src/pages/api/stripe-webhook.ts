@@ -44,7 +44,7 @@ export const POST: APIRoute = async ({ request, url }) => {
     .bind(s.customer_details?.email ?? null, s.amount_total ?? null, s.currency ?? null, s.id, order.id)
     .run();
   const input = parseInput(order);
-  await logEvent(env.DB, "paid", order.lang, input ? String(input.distanceKm) : undefined);
+  await logEvent(env.DB, "purchase", order.lang, input ? String(input.distanceKm) : undefined);
   // Povezavo do načrta pošlje na email iz plačila (ko je pošiljanje vklopljeno). Napaka ne ustavi webhooka.
   const to = s.customer_details?.email;
   if (to && input) {

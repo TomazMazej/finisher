@@ -42,7 +42,9 @@ export async function setDone(db: D1Database, orderId: string, item: string, don
     .run();
 }
 
-export async function logEvent(db: D1Database, name: "preview" | "checkout" | "paid" | "plan_open", lang?: string, distance?: string) {
+export type FunnelEvent = "landing_view" | "generator_start" | "preview" | "checkout_start" | "purchase" | "plan_open";
+
+export async function logEvent(db: D1Database, name: FunnelEvent, lang?: string, distance?: string) {
   try {
     await db.prepare("INSERT INTO events (name, lang, distance) VALUES (?, ?, ?)").bind(name, lang ?? null, distance ?? null).run();
   } catch (e) {

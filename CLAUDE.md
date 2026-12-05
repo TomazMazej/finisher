@@ -117,7 +117,7 @@ Datoteka `prototype/gel-kalkulator.html`: ena HTML stran, vanilla JS, vse v brsk
 - [ ] Pravne strani naj pregleda pravnik ali računovodja.
 - [x] Skrivnost `ADMIN_KEY` je nastavljena, /skrbnik deluje (15. 11.).
 - [x] Analitika: lijak v D1 (5. 12.). Cloudflare Web Analytics: uporabnik doda stran v nadzorni plošči in vpiše žeton v `SITE.cfBeaconToken`.
-- [ ] Migracijo `0003` uveljavi na produkciji (`npm run db:migrate:remote -w @finisher/web`) pred ali takoj po pushu.
+- [x] Migracija `0003` uveljavljena na produkciji (5. 12., prek D1, zapis v `d1_migrations`; `wrangler` v seji ni prijavljen). 116 vrstic ohranjenih.
 
 ## 3. Zahteve za pravo različico
 

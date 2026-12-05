@@ -3,7 +3,7 @@
   import { weeksUntil } from "@finisher/core/dates";
   import type { Lang } from "@finisher/core";
   import { T } from "../lib/i18n";
-  import { fetchPreview } from "../lib/api";
+  import { fetchPreview, trackEvent } from "../lib/api";
   import { PREVIEW_WEEKS, type Preview } from "../lib/types";
   import Bib from "./Bib.svelte";
   import WeekCard from "./WeekCard.svelte";
@@ -57,7 +57,39 @@
   let drink = $state(15);
   let firstGel = $state(30);
 
+  // Vrnitev s Stripa brez plačila: obnovi vnos, shranjen pred preusmeritvijo, in pokaži obvestilo.
+  const DRAFT_KEY = "checkoutDraft";
+  const cancelled = new URLSearchParams(location.search).has("cancelled");
+  if (cancelled) {
+    try {
+      const d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null");
+      if (d && typeof d === "object") {
+        ({ dist, hours, minutes, raceDate, weeklyKm, days, recentDist, recentH, recentMin, recentSec, carbs, gelCarbs, drink, firstGel } = { dist, hours, minutes, raceDate, weeklyKm, days, recentDist, recentH, recentMin, recentSec, carbs, gelCarbs, drink, firstGel, ...d });
+        if (raceDate < today) raceDate = inWeeks(16);
+      }
+    } catch {}
+    history.replaceState(null, "", location.pathname);
+  }
+  function saveDraft() {
+    try {
+      sessionStorage.setItem(
+        DRAFT_KEY,
+        JSON.stringify({ dist, hours, minutes, raceDate, weeklyKm, days, recentDist, recentH, recentMin, recentSec, carbs, gelCarbs, drink, firstGel }),
+      );
+    } catch {}
+  }
+
   const t = $derived(T[lang]);
+
+  // Lijak: ogled vstopne strani (ne ob vrnitvi s Stripa) in prvi vnos uporabnika.
+  if (!cancelled) trackEvent("landing_view", lang);
+  let started = false;
+  function markStart(e: Event) {
+    if (started) return;
+    if (e.type === "click" && !(e.target as HTMLElement | null)?.closest("button")) return;
+    started = true;
+    trackEvent("generator_start", lang);
+  }
   const distanceKm = $derived(Number(dist));
   const targetMinutes = $derived((Number(hours) || 0) * 60 + (Number(minutes) || 0));
   const weeks = $derived(raceDate ? weeksUntil(today, raceDate) : null);
@@ -154,6 +186,13 @@
     io.observe(buyEl);
     return () => io.disconnect();
   });
+  // Po vrnitvi s Stripa pokaži okvir za nakup z obvestilom.
+  let scrolledBack = false;
+  $effect(() => {
+    if (!cancelled || scrolledBack || !buyEl || !plan?.ok) return;
+    scrolledBack = true;
+    buyEl.scrollIntoView({ block: "start" });
+  });
   function toBuy() {
     buyEl?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
@@ -190,6 +229,7 @@
         try {
           if (code.trim() && body.url.startsWith("/moj-nacrt")) localStorage.setItem("promoCode", code.trim());
         } catch {}
+        if (!body.url.startsWith("/")) saveDraft();
         location.href = body.url;
         return;
       }
@@ -239,7 +279,7 @@
         <Bib {lang} {dist} {targetMinutes} {raceDate} {weeks} predicted={plan?.ok ? plan.predictedMinutes : undefined} />
       </section>
 
-      <form class="form" onsubmit={(e) => e.preventDefault()}>
+      <form class="form" onsubmit={(e) => e.preventDefault()} oninput={markStart} onclick={markStart}>
         <fieldset>
           <legend>{t.raceSection}</legend>
 
@@ -382,9 +422,18 @@
           <h2 id="buy-h">{t.buyTitle}</h2>
           <p class="price">{t.price}<small>{t.priceNote}</small></p>
         </div>
-        <ul>
-          {#each t.buyItems as item}<li>{item}</li>{/each}
-        </ul>
+        {#if cancelled}<p class="msg" role="status">{t.cancelled}</p>{/if}
+        <div class="buy-body">
+          <ul>
+            {#each t.buyItems as item}<li>{item}</li>{/each}
+          </ul>
+          <figure class="sample">
+            <a href="/primer-nacrta.png" target="_blank" rel="noopener">
+              <img src="/primer-nacrta.png" alt={t.sampleAlt} width="420" height="550" loading="lazy" decoding="async" />
+            </a>
+            <figcaption>{t.sampleTitle}</figcaption>
+          </figure>
+        </div>
         <label class="consent">
           <input type="checkbox" bind:checked={consent} />
           <span>
@@ -681,6 +730,34 @@
   }
   .buy li {
     margin: 0.3rem 0;
+  }
+  .buy-body {
+    display: grid;
+    grid-template-columns: 1fr 7.5rem;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .sample {
+    margin: 0.75rem 0 1rem;
+    text-align: center;
+  }
+  .sample img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgb(20 33 61 / 0.18);
+    transform: rotate(2deg);
+  }
+  .sample figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .sample a:focus-visible {
+    outline: 3px solid var(--bib-blue);
+    outline-offset: 3px;
   }
   .cta {
     width: 100%;

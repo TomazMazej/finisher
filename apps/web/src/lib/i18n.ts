@@ -73,6 +73,9 @@ type Dict = {
   buyNote: string;
   consent: { before: string; terms: string; after: string };
   promoCode: string;
+  cancelled: string;
+  sampleTitle: string;
+  sampleAlt: string;
   buyErrors: Record<"INVALID_CODE" | "INVALID_INPUT" | "NETWORK" | "PAYMENT_ERROR" | "PAYMENTS_DISABLED", string>;
   errors: Record<"INVALID_INPUT" | "RACE_PASSED" | "NO_DATE" | "NETWORK", string>;
   warnings: Record<WarningCode, (v?: number, limit?: number) => string>;
@@ -220,6 +223,9 @@ export const T: Record<Lang, Dict> = {
     },
     buyNote: "Enkratno plačilo prek Stripe, brez registracije. Po plačilu se odpre tvoj načrt.",
     promoCode: "Promocijska koda (neobvezno)",
+    cancelled: "Plačilo ni bilo izvedeno in nič ti ni bilo zaračunano. Načrt lahko kupiš znova spodaj.",
+    sampleTitle: "Primer PDF-ja",
+    sampleAlt: "Naslovnica PDF načrta: startna številka s ciljnim časom, tempi treningov in graf obsega po tednih",
     buyErrors: {
       INVALID_CODE: "Te promocijske kode ne poznamo. Preveri jo ali pusti polje prazno.",
       PAYMENTS_DISABLED: "Plačila še niso odprta. Z veljavno promocijsko kodo načrt odpreš že zdaj.",
@@ -401,6 +407,9 @@ export const T: Record<Lang, Dict> = {
     },
     buyNote: "One payment via Stripe, no account needed. Your plan opens after payment.",
     promoCode: "Promo code (optional)",
+    cancelled: "The payment was not completed and you were not charged. You can buy the plan again below.",
+    sampleTitle: "Sample PDF",
+    sampleAlt: "PDF plan cover: race bib with target time, training paces and a weekly volume chart",
     buyErrors: {
       INVALID_CODE: "We don't recognise this promo code. Check it or leave the field empty.",
       PAYMENTS_DISABLED: "Payments are not open yet. A valid promo code opens your plan now.",

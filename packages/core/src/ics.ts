@@ -8,7 +8,7 @@ export interface IcsEvent {
   description?: string;
 }
 
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 
 /** Prelomi vrstico na največ 75 bajtov UTF-8, nadaljevanje se začne s presledkom. */
 export function foldLine(line: string): string {

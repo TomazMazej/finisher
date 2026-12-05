@@ -70,7 +70,7 @@ describe("razpored od datuma nakupa", () => {
 describe("iCalendar", () => {
   it("celodnevni dogodek, ubežni znaki, CRLF", () => {
     const ics = buildIcs(
-      [{ uid: "abc-w1s1@finisher", date: "2026-11-16", summary: "Lahek tek, 6 km", description: "6:43–7:41/km\nzadnji km; hitro" }],
+      [{ uid: "abc-w1s1@finisher", date: "2026-11-16", summary: "Lahek tek, 6 km", description: "6:43–7:41/km\nzadnji km\; hitro" }],
       "Finisher: 10 km",
       new Date("2026-11-12T07:00:00Z"),
     );
@@ -79,7 +79,7 @@ describe("iCalendar", () => {
     expect(ics).toContain("DTSTART;VALUE=DATE:20261116\r\n");
     expect(ics).toContain("DTEND;VALUE=DATE:20261117\r\n");
     expect(ics).toContain("SUMMARY:Lahek tek\\, 6 km\r\n");
-    expect(ics).toContain("DESCRIPTION:6:43–7:41/km\\nzadnji km\; hitro");
+    expect(ics).toContain("DESCRIPTION:6:43–7:41/km\\nzadnji km\\; hitro");
     expect(ics).toContain("DTSTAMP:20261112T070000Z");
     expect(ics.split("\r\n").every((l) => !l.includes("\n"))).toBe(true);
   });

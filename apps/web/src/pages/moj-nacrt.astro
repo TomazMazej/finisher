@@ -5,6 +5,7 @@ import "@fontsource/atkinson-hyperlegible/400";
 import "@fontsource/atkinson-hyperlegible/700";
 import "../styles/global.css";
 import MyPlan from "../components/MyPlan.svelte";
+import Meta from "../components/Meta.astro";
 ---
 
 <!doctype html>
@@ -18,7 +19,7 @@ import MyPlan from "../components/MyPlan.svelte";
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#e8edf2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1726" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Meta title="Moj načrt | Finisher" description="Tvoj načrt treningov in prehrane za tekmo." path="/" lang="sl" analytics={false} />
     <script is:inline>
       try {
         const t = localStorage.getItem("theme");

@@ -1,0 +1,40 @@
+---
+// Shared head tags: icons, share preview (Open Graph) and the optional Cloudflare Web Analytics beacon.
+import { SITE } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  lang: "sl" | "en";
+  /** beacon only on public pages (not on pages whose URL carries a token) */
+  analytics?: boolean;
+}
+const { title, description, path, lang, analytics = true } = Astro.props;
+const image = `${SITE.url}/og.png`;
+---
+
+<meta name="description" content={description} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={`${SITE.url}${path}`} />
+<meta property="og:locale" content={lang === "sl" ? "sl_SI" : "en_GB"} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={lang === "sl" ? "Finisher: načrt treningov in gelov za tvojo tekmo" : "Finisher: training and gel plan for your race"} />
+<meta name="twitter:card" content="summary_large_image" />
+{
+  analytics && SITE.cfBeaconToken && (
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: SITE.cfBeaconToken })}
+    />
+  )
+}

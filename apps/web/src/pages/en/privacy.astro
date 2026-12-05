@@ -13,8 +13,8 @@ import { SITE } from "../../lib/site";
   <ul>
     <li>
       <b>Preview calculation:</b> distance, goal time, race date, weekly volume, running days, an optional recent result and gel settings.
-      The server uses them for the calculation and does not store them. It only records that a preview was calculated, with language and
-      distance, without IP address and without a visitor identifier.
+      The server uses them for the calculation and does not store them. It only records the steps of a visit (page view, first input, preview,
+      checkout start, purchase) with language and distance, without IP address and without a visitor identifier.
     </li>
     <li>
       <b>Purchase:</b> the data above, language, plan start date, order number, payment status, amount and the email address provided by the
@@ -39,7 +39,10 @@ import { SITE } from "../../lib/site";
 
   <h2>Processors</h2>
   <ul>
-    <li>Cloudflare, Inc.: website hosting and database (Western Europe region).</li>
+    <li>
+      Cloudflare, Inc.: website hosting, database (Western Europe region) and Cloudflare Web Analytics, aggregate visit statistics without
+      cookies and without a visitor identifier.
+    </li>
     <li>{SITE.paymentProvider}: payment, invoice and VAT. It is an independent controller for payment data; we never see your card number.</li>
     <li>An email delivery provider, once delivery by email is enabled.</li>
   </ul>

@@ -13,8 +13,8 @@ import { SITE } from "../lib/site";
   <ul>
     <li>
       <b>Izračun predogleda:</b> razdalja, ciljni čas, datum tekme, tedenski obseg, dnevi teka, neobvezno nedavni rezultat in nastavitve
-      gelov. Strežnik jih uporabi za izračun in jih ne shrani. Zabeleži le, da je bil predogled izračunan, z jezikom in razdaljo, brez IP
-      naslova in brez oznake obiskovalca.
+      gelov. Strežnik jih uporabi za izračun in jih ne shrani. Zabeleži le korake obiska (ogled strani, prvi vnos, predogled, začetek nakupa, nakup) z
+      jezikom in razdaljo, brez IP naslova in brez oznake obiskovalca.
     </li>
     <li>
       <b>Nakup:</b> zgornji podatki, jezik, datum začetka načrta, številka naročila, stanje plačila, znesek in email naslov, ki ga sporoči
@@ -40,7 +40,10 @@ import { SITE } from "../lib/site";
 
   <h2>Obdelovalci</h2>
   <ul>
-    <li>Cloudflare, Inc.: gostovanje strani in baza podatkov (regija zahodna Evropa).</li>
+    <li>
+      Cloudflare, Inc.: gostovanje strani, baza podatkov (regija zahodna Evropa) in Cloudflare Web Analytics, skupna statistika obiskov
+      brez piškotkov in brez oznake obiskovalca.
+    </li>
     <li>{SITE.paymentProvider}: plačilo, račun in DDV. Za plačilne podatke je samostojen upravljavec, številke kartice ne vidimo.</li>
     <li>Ponudnik pošiljanja emailov, ko bo dostava po emailu vklopljena.</li>
   </ul>

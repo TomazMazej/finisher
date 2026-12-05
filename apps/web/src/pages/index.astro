@@ -5,6 +5,7 @@ import "@fontsource/atkinson-hyperlegible/400";
 import "@fontsource/atkinson-hyperlegible/700";
 import "../styles/global.css";
 import Planner from "../components/Planner.svelte";
+import Meta from "../components/Meta.astro";
 ---
 
 <!doctype html>
@@ -13,13 +14,14 @@ import Planner from "../components/Planner.svelte";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Finisher: načrt za tvojo tekmo</title>
-    <meta
-      name="description"
-      content="Načrt treningov in urnik gelov za 10 km, polmaraton ali maraton. Enkratno plačilo, brez naročnine."
+    <Meta
+      title="Finisher: načrt za tvojo tekmo"
+      description="Načrt treningov in urnik gelov za 10 km, polmaraton ali maraton. Enkratno plačilo 19,99 €, brez naročnine."
+      path="/"
+      lang="sl"
     />
     <meta name="theme-color" content="#e8edf2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1726" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
       try {
         const t = localStorage.getItem("theme");

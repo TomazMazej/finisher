@@ -1,0 +1,20 @@
+---
+import Legal from "../../layouts/Legal.astro";
+import { SITE } from "../../lib/site";
+---
+
+<Legal lang="en" title="Contact" path="/en/contact">
+  <p>{SITE.name} is made and sold by {SITE.operator}.</p>
+  <p>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+
+  <h2>Common questions</h2>
+  <ul>
+    <li>
+      <b>I lost the link to my plan.</b> Write from the email address you used at checkout and we will send it to you.
+    </li>
+    <li>
+      <b>Receipt and payment.</b> Payment, receipt and VAT are handled by {SITE.paymentProvider}. If you cannot find your receipt, write to us.
+    </li>
+    <li><b>A mistake in the plan or a suggestion.</b> Write to us.</li>
+  </ul>
+</Legal>

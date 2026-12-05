@@ -1,0 +1,20 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { SITE } from "../lib/site";
+---
+
+<Legal lang="sl" title="Kontakt" path="/kontakt">
+  <p>{SITE.name} pripravlja in prodaja {SITE.operator}.</p>
+  <p>Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+
+  <h2>Pogosta vprašanja</h2>
+  <ul>
+    <li>
+      <b>Izgubil sem povezavo do načrta.</b> Piši z emailom, ki si ga vpisal ob plačilu, in ti jo pošljemo.
+    </li>
+    <li>
+      <b>Račun in plačilo.</b> Plačilo, račun in DDV ureja {SITE.paymentProvider}. Če potrdila o plačilu ne najdeš, nam piši.
+    </li>
+    <li><b>Napaka v načrtu ali predlog.</b> Piši nam.</li>
+  </ul>
+</Legal>

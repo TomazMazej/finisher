@@ -5,8 +5,8 @@
   const p = $derived(LEGAL_PATHS[lang]);
   const L = $derived(
     lang === "sl"
-      ? { terms: "Pogoji uporabe", privacy: "Zasebnost", health: "Zdravje in varnost" }
-      : { terms: "Terms", privacy: "Privacy", health: "Health and safety" },
+      ? { terms: "Pogoji uporabe", privacy: "Zasebnost", health: "Zdravje in varnost", contact: "Kontakt" }
+      : { terms: "Terms", privacy: "Privacy", health: "Health and safety", contact: "Contact" },
   );
 </script>
 
@@ -14,6 +14,7 @@
   <a href={p.terms}>{L.terms}</a>
   <a href={p.privacy}>{L.privacy}</a>
   <a href={p.health}>{L.health}</a>
+  <a href={p.contact}>{L.contact}</a>
 </nav>
 
 <style>

@@ -4,6 +4,7 @@ import "@fontsource/atkinson-hyperlegible/400";
 import "@fontsource/atkinson-hyperlegible/700";
 import "../styles/global.css";
 import { LEGAL_PAIRS, LEGAL_PATHS, SITE } from "../lib/site";
+import Meta from "../components/Meta.astro";
 
 interface Props {
   lang: "sl" | "en";
@@ -15,8 +16,8 @@ const p = LEGAL_PATHS[lang];
 const other = LEGAL_PAIRS[path] ?? "/";
 const L =
   lang === "sl"
-    ? { back: "Nazaj na načrt", updated: `Zadnja sprememba: ${SITE.updated}`, terms: "Pogoji uporabe", privacy: "Zasebnost", health: "Zdravje in varnost", other: "English" }
-    : { back: "Back to the planner", updated: `Last updated: ${SITE.updatedEn}`, terms: "Terms", privacy: "Privacy", health: "Health and safety", other: "Slovenščina" };
+    ? { back: "Nazaj na načrt", updated: `Zadnja sprememba: ${SITE.updated}`, terms: "Pogoji uporabe", privacy: "Zasebnost", health: "Zdravje in varnost", contact: "Kontakt", other: "English" }
+    : { back: "Back to the planner", updated: `Last updated: ${SITE.updatedEn}`, terms: "Terms", privacy: "Privacy", health: "Health and safety", contact: "Contact", other: "Slovenščina" };
 ---
 
 <!doctype html>
@@ -27,7 +28,12 @@ const L =
     <title>{title} | Finisher</title>
     <meta name="theme-color" content="#e8edf2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0f1726" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Meta
+      title={`${title} | Finisher`}
+      description={lang === "sl" ? "Finisher: načrt treningov in gelov za tvojo tekmo." : "Finisher: a training and gel plan for your race."}
+      {path}
+      {lang}
+    />
     <link rel="alternate" hreflang={lang === "sl" ? "en" : "sl"} href={other} />
     <script is:inline>
       try {
@@ -53,6 +59,7 @@ const L =
           <a href={p.terms} aria-current={path === p.terms ? "page" : undefined}>{L.terms}</a>
           <a href={p.privacy} aria-current={path === p.privacy ? "page" : undefined}>{L.privacy}</a>
           <a href={p.health} aria-current={path === p.health ? "page" : undefined}>{L.health}</a>
+          <a href={p.contact} aria-current={path === p.contact ? "page" : undefined}>{L.contact}</a>
         </nav>
       </footer>
     </div>

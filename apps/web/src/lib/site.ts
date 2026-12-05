@@ -11,7 +11,7 @@ export const SITE = {
    * Cloudflare Web Analytics token (not a secret). Empty = beacon off.
    * Dashboard: Analytics & Logs > Web Analytics > Add a site > finisher.raceplan.workers.dev > copy the token from the JS snippet.
    */
-  cfBeaconToken: "",
+  cfBeaconToken: "54f99d343bfd4e09b0a54cf3c761a866",
   updated: "5. 12. 2026",
   updatedEn: "5 December 2026",
 } as const;
